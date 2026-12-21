@@ -29,19 +29,13 @@ jobs:
           gradle-version: '8.9'
 
       - name: Projekt entpacken
-        run: |
+        run: 
           mkdir extracted
           ZIP=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
           unzip -q "$ZIP" -d extracted
           PROJECT=$(find extracted -name settings.gradle.kts -printf '%h\n' | head -n 1)
           echo "PROJECT=$PROJECT" >> "$GITHUB_ENV"
-          echo "" >> "$PROJECT/app/build.gradle.kts"
-          cat << 'EOF' >> "$PROJECT/app/build.gradle.kts"
-          kotlin {
-              jvmToolchain(17)
-          }
-          EOF
-          EOF
+          printf '\nkotlin {\n    jvmToolchain(17)\n}\n' >> "$PROJECT/app/build.gradle.kts"
           MANIFEST=$(find extracted -name 'AndroidManifest.xml' | head -n 1)
           if [ -f "$MANIFEST" ]; then
             if ! grep -q 'android.permission.INTERNET' "$MANIFEST"; then
