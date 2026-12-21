@@ -37,7 +37,7 @@ jobs:
           echo "PROJECT=$PROJECT" >> "$GITHUB_ENV"
           sed -i 's/1.5.1/1.4.1/g' "$PROJECT/app/build.gradle.kts"
           sed -i '/media3-ui-compose/d' "$PROJECT/app/build.gradle.kts"
-          sed -i 's/VERSION_1_8/VERSIO
+          sed -i 's/VERSION_1_8/VERSION_17/g' "$PROJECT/app/build.gradle.kts
 
       - name: APK bauen
         run: |
