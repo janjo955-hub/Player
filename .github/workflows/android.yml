@@ -30,7 +30,7 @@ jobs:
 
       - name: Projekt entpacken
         run: 
-          mkdir extracted
+        mkdir extracted
           ZIP=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
           unzip -q "$ZIP" -d extracted
           PROJECT=$(find extracted -name settings.gradle.kts -printf '%h\n' | head -n 1)
