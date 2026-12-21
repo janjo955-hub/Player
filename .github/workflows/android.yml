@@ -1,5 +1,4 @@
 
-name: Mein IPTV APK bauen
 
 on:
   workflow_dispatch:
@@ -65,3 +64,4 @@ jobs:
         with:
           name: Mein-IPTV-APK
           path: extracted/**/app/build/outputs/apk/debug/*.apk
+
