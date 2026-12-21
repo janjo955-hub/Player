@@ -35,6 +35,8 @@ jobs:
           unzip -q "$ZIP" -d extracted
           PROJECT=$(find extracted -name settings.gradle.kts -printf '%h\n' | head -n 1)
           echo "PROJECT=$PROJECT" >> "$GITHUB_ENV"
+          sed -i 's/1.5.1/1.4.1/g' "$PROJECT/app/build.gradle.kts"
+          sed -i '/media3-ui-compose/d' "$PROJECT/app/build.gradle.kts"
 
       - name: APK bauen
         run: |
