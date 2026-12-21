@@ -43,7 +43,15 @@ jobs:
           jvmToolchain(17)
           }
           EOF
-            
+          MANIFEST=$(find extracted -name 'AndroidManifest.xml' | head -n 1)
+          if [ -f "$MANIFEST" ]; then
+            if ! grep -q 'android.permission.INTERNET' "$MANIFEST"; then
+              sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET" \/>\n    <application/' "$MANIFEST"
+            fi
+            if ! grep -q 'usesCleartextTraffic' "$MANIFEST"; then
+              sed -i 's/<application/<application android:usesCleartextTraffic="true"/' "$MANIFEST"
+            fi
+          fi
         
           
           
